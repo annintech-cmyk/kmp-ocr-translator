@@ -1,42 +1,41 @@
-This is a Kotlin Multiplatform project targeting Android, iOS.
+# 🔤 KMP OCR Translator
 
-* [/composeApp](./composeApp/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./composeApp/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./composeApp/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./composeApp/src/jvmMain/kotlin)
-    folder is the appropriate location.
+A **Kotlin Multiplatform** app that reads text from a photo and translates it, fully on-device with **Google ML Kit**.
 
-* [/iosApp](./iosApp/iosApp) contains iOS applications. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)
+![ML Kit](https://img.shields.io/badge/ML%20Kit-4285F4?style=flat-square&logo=google&logoColor=white)
+![Android](https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white)
 
-* [/shared](./shared/src) is for the code that will be shared between all targets in the project.
-  The most important subfolder is [commonMain](./shared/src/commonMain/kotlin). If preferred, you
-  can add code to the platform-specific folders here too.
+## ✨ How it works
 
-### Build and Run Android Application
+```
+Pick a photo ─► ML Kit text recognition (Chinese) ─► ML Kit Translate (Chinese → English) ─► show both texts
+```
 
-To build and run the development version of the Android app, use the run configuration from the run widget
-in your IDE’s toolbar or build it directly from the terminal:
-- on macOS/Linux
-  ```shell
-  ./gradlew :composeApp:assembleDebug
-  ```
-- on Windows
-  ```shell
-  .\gradlew.bat :composeApp:assembleDebug
-  ```
+- Photo picker with `PickVisualMedia` (no storage permission needed)
+- `OcrTranslator` interface with an Android implementation (`AndroidOcrTranslator`)
+- Translation model downloads once, then works offline
+- Compose UI in `ui/AppRead.kt`
 
-### Build and Run iOS Application
+## 📁 Project structure
 
-To build and run the development version of the iOS app, use the run configuration from the run widget
-in your IDE’s toolbar or open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+```
+composeApp/src/androidMain/.../util/AndroidOcrTranslator.kt   # OCR + translation
+composeApp/src/androidMain/.../ui/AppRead.kt                  # Compose screen
+shared/                                                       # shared KMP code
+iosApp/                                                       # iOS entry point
+```
 
-Ref Image
-[translate.png](https://github.com/annintech-cmyk/ImageReadingUsingOcrTranslator/blob/main/translate.png)
+## 🚀 Run it
 
----
+```bash
+./gradlew :composeApp:assembleDebug    # Android
+```
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+Open `iosApp/` in Xcode to run the iOS target.
+
+## 🔜 Ideas
+
+- Choose source and target languages in the UI
+- Add the iOS implementation with Apple Vision
